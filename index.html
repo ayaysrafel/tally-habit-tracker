@@ -3,101 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tally – habit tracker</title>
+<title>Tally – habits and memories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E9EFF3;--card:#fff;--ink:#16232B;--mute:#5E7280;--line:#D3DEE5;--blue:#2B4BFF;--gold:#F5B700;--danger:#C8321F}
+:root{--bg:#FFF4F5;--bg2:#EFE8FF;--card:#fff;--ink:#2B2233;--mute:#85788F;--line:#F1E3E8;--rose:#E0486A;--lilac:#8B7CF6;--sh:0 10px 30px #b4789a24}
+:root[data-theme=dark]{--bg:#17121D;--bg2:#241A33;--card:#241C2E;--ink:#F6EEF8;--mute:#A99BB5;--line:#372C42;--sh:0 10px 30px #0006}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17121D;--bg2:#241A33;--card:#241C2E;--ink:#F6EEF8;--mute:#A99BB5;--line:#372C42;--sh:0 10px 30px #0006}}
 *{box-sizing:border-box;margin:0}
-body{font:16px/1.5 'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-h1,h2{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.05}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body{font:16px/1.5 'Instrument Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(180deg,var(--bg2),var(--bg) 380px) fixed,var(--bg)}
+h1,h2,.logo{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.05}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 .hide{display:none!important}
-.wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
-.btn{border:0;border-radius:999px;padding:11px 20px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
-.btn:hover{background:#25394a}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:var(--ink)}
-/* login */
-.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.auth-art{background:var(--blue);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.auth-art h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:800}
-.auth-art p{max-width:30ch;opacity:.9;font-size:1.1rem}
-.marks{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:340px}
-.marks i{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.45)}
-.marks i.on{background:var(--gold);border-color:var(--gold)}
-.auth-form{display:flex;align-items:center;justify-content:center;padding:32px}
-.auth-form form{width:100%;max-width:340px;display:grid;gap:14px}
-.auth-form h2{font-size:2rem;font-weight:800}
-label{display:grid;gap:5px;font-size:.9rem;font-weight:600}
-input[type=email],input[type=password],input[type=text]{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
-input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #2b4bff33}
-.msg{font-size:.92rem;min-height:1.3em;color:var(--danger)}
-.msg.ok{color:#14795a}
-.link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
-/* app */
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
-.top h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
-.top small{color:var(--mute);display:block;margin-top:6px}
-.today{background:var(--ink);color:#fff;border-radius:22px;padding:20px 22px;margin-bottom:22px}
-.today b{font-family:'Bricolage Grotesque';font-size:1.5rem;font-weight:800}
-.seg{display:flex;gap:6px;margin-top:12px}
-.seg span{flex:1;height:10px;border-radius:6px;background:#ffffff26;transition:background .3s}
-.seg span.on{background:var(--gold)}
-.weeknav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.weeknav strong{flex:1;font-family:'Bricolage Grotesque';font-size:1.1rem}
-.sq{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
-.sq:hover{border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:minmax(120px,1.3fr) repeat(7,minmax(34px,1fr));gap:6px 8px;align-items:center}
-.dh{text-align:center;font-size:.8rem;color:var(--mute);line-height:1.2;padding:6px 0;border-radius:12px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 110px}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:20px}
+.btn{border:0;border-radius:999px;padding:12px 22px;background:linear-gradient(135deg,var(--rose),var(--lilac));color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 16px #e0486a40}
+.btn:hover{filter:brightness(1.06)}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.88rem;font-weight:500}
+.chip:hover{border-color:var(--lilac)}
+label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+input[type=email],input[type=password],input[type=text],textarea{padding:13px 15px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);width:100%}
+textarea{resize:vertical;min-height:92px}
+input:focus,textarea:focus{border-color:var(--lilac);outline:none;box-shadow:0 0 0 3px #8b7cf633}
+.msg{font-size:.92rem;min-height:1.3em;color:#D4351C}.msg.ok{color:#14795a}
+.link{background:none;border:0;color:var(--lilac);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.logo{font-weight:800}
+/* auth */
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#ffb48a66,transparent 40%),radial-gradient(circle at 90% 85%,#8b7cf655,transparent 45%)}
+.auth-box{width:100%;max-width:400px;text-align:center}
+.auth-box .logo{font-size:4.2rem;background:linear-gradient(135deg,var(--rose),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-box .sub{color:var(--mute);margin:6px 0 22px}
+.auth-box form{display:grid;gap:14px;text-align:left}
+.auth-box h2{font-size:1.6rem}
+/* top */
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.bar .logo{font-size:1.7rem}
+.tools{display:flex;gap:8px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;border-radius:32px;padding:24px;color:#fff;background:linear-gradient(135deg,#E0486A,#A06CF0 75%,#7B6CF6);box-shadow:0 14px 34px #a06cf040;margin-bottom:18px}
+.hero h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800}
+.hero p{opacity:.92;margin-top:6px}
+.hero .tip{font-size:.92rem;margin-top:12px;background:#ffffff26;border-radius:14px;padding:9px 12px;max-width:34ch}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:#ffffff3a}.ring .fg{stroke:#fff;stroke-dasharray:276.5;stroke-dashoffset:276.5;transition:stroke-dashoffset .6s}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 1.5rem 'Bricolage Grotesque'}
+.weeknav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.weeknav strong{flex:1;font:800 1.15rem 'Bricolage Grotesque'}
+.sq{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);cursor:pointer;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(7,minmax(32px,1fr));gap:4px 8px;align-items:center}
+.dh{text-align:center;font-size:.78rem;color:var(--mute);line-height:1.2;padding:6px 0;border-radius:14px}
 .dh b{display:block;font-size:1rem;color:var(--ink)}
-.dh.now{background:#fff}
-.hname{padding:14px 0;border-top:1px solid var(--line)}
+.dh.now{background:linear-gradient(135deg,#E0486A22,#8B7CF633)}
+.hname{padding:12px 0;border-top:1px solid var(--line)}
 .hname strong{display:block;font-weight:600;overflow-wrap:anywhere}
-.hname span{font-size:.85rem;color:var(--mute)}
-.hname .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:.8rem;padding:0;margin-left:8px;text-decoration:underline}
-.hname .x:hover{color:var(--danger)}
-.cell{border-top:1px solid var(--line);padding:9px 0;display:flex;justify-content:center}
-.dot{width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;border:2px solid var(--c);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
-.dot:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
-.dot.on{background:var(--c);transform:scale(1.04)}
+.hname span{font-size:.84rem;color:var(--mute)}
+.hname .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:.78rem;padding:0;margin-left:8px;text-decoration:underline}
+.hname .x:hover{color:#D4351C}
+.cell{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:center}
+.dot{width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;border:2px solid var(--c);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
+.dot:hover{background:color-mix(in srgb,var(--c) 20%,transparent)}
+.dot.on{background:var(--c);transform:scale(1.05)}
 .dot.on::after{content:"";width:34%;height:18%;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:translateY(-12%) rotate(-45deg)}
-.dot.future{opacity:.35;cursor:not-allowed}
-.add{margin-top:28px;background:#fff;border-radius:22px;padding:20px;display:grid;gap:14px}
-.add h2{font-size:1.3rem}
+.dot.future{opacity:.3;cursor:not-allowed}
+.empty{grid-column:1/-1;padding:30px 0;color:var(--mute);border-top:1px solid var(--line)}
+.add{margin-top:18px;display:grid;gap:14px}
+.add h2,.mem-new h2{font-size:1.25rem}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row input{flex:1;min-width:180px}
-.sw{display:flex;gap:8px}
-.sw button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px transparent;background:var(--c);cursor:pointer}
+.row input{flex:1;min-width:170px}
+.sw{display:flex;gap:9px}
+.sw button{width:30px;height:30px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px transparent;background:var(--c);cursor:pointer}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
-.empty{grid-column:1/-1;padding:36px 0;color:var(--mute);border-top:1px solid var(--line)}
-.setup{background:#FFF4D1;border-radius:16px;padding:18px;margin:20px}
-@media(max-width:760px){.auth{grid-template-columns:1fr}.auth-art{padding:28px;gap:28px}.auth-art p{display:none}.marks{display:none}.auth-art{min-height:0}}
-@media(max-width:560px){
- .grid{grid-template-columns:repeat(7,1fr)}
- .hname{grid-column:1/-1;padding-bottom:4px}
- .dh.sp{display:none}
- .cell{border-top:0;padding:2px 0 8px}
-}
+/* memories */
+.mem-new{display:grid;gap:14px;margin-bottom:18px}
+.moods{display:flex;gap:8px}
+.moods button{font-size:1.7rem;width:52px;height:52px;border-radius:18px;border:2px solid transparent;background:var(--bg);cursor:pointer}
+.moods button[aria-pressed=true]{border-color:var(--lilac);background:#8b7cf622;transform:scale(1.08)}
+.photo-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;color:var(--lilac)}
+.photo-btn input{display:none}
+.prev{max-width:100%;max-height:240px;border-radius:20px;display:block}
+.mem{margin-bottom:16px;padding:0;overflow:hidden}
+.mem img{width:100%;max-height:420px;object-fit:cover;display:block}
+.mem .body{padding:16px 20px 18px}
+.mem .meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:.85rem;margin-bottom:6px}
+.mem .meta span:first-child{font-size:1.6rem}
+.mem p{white-space:pre-wrap;overflow-wrap:anywhere}
+/* nav + toast */
+.tabs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--card);box-shadow:0 10px 34px #00000030;z-index:5}
+.tabs button{border:0;background:none;padding:11px 26px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--mute)}
+.tabs button[aria-current=page]{background:linear-gradient(135deg,var(--rose),var(--lilac));color:#fff}
+#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:999px;font-weight:600;transition:transform .4s;z-index:9;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.setup{background:#FFF0C2;color:#3b2f00;border-radius:16px;padding:18px;margin:20px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(7,1fr)}.hname{grid-column:1/-1;padding-bottom:2px}.dh.sp{display:none}.cell{border-top:0;padding:2px 0 8px}.hero{padding:20px}.ring{width:84px;height:84px}.tools .chip{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<div id="setup" class="setup hide"><b>Almost there.</b> Open <code>index.html</code> and paste your Supabase URL and anon key at the top of the script.</div>
+<div id="setup" class="setup hide"><b>Almost there.</b> Paste your Supabase URL and key at the top of the script in index.html.</div>
+<div id="toast" role="status"></div>
 
 <section id="auth" class="auth hide">
-  <div class="auth-art">
-    <div class="marks" aria-hidden="true" id="marks"></div>
-    <div>
-      <h1>Tally</h1>
-      <p>Mark the days you showed up. Watch the streak grow.</p>
-    </div>
-  </div>
-  <div class="auth-form">
-    <form id="authForm">
+  <div class="auth-box">
+    <div class="logo">Tally</div>
+    <p class="sub">Small habits, saved with the moments that go with them.</p>
+    <form id="authForm" class="card">
       <h2 id="authTitle">Welcome back</h2>
       <label id="nameField" class="hide">Your name<input type="text" id="signName" maxlength="30" autocomplete="name"></label>
       <label>Email<input type="email" id="email" required autocomplete="email"></label>
@@ -105,60 +117,90 @@ input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #2b4bff33
       <div class="msg" id="authMsg" role="status"></div>
       <button class="btn" id="authBtn">Sign in</button>
       <div><span id="authAsk">New here?</span> <button type="button" class="link" id="authSwap">Create an account</button></div>
+      <button type="button" class="link" id="forgot" style="justify-self:start">Forgot password?</button>
     </form>
   </div>
 </section>
 
 <main id="app" class="wrap hide">
-  <div class="top">
-    <div><h1 id="hello">Today</h1><small id="dateLine"></small></div>
-    <div class="row" style="flex:none"><button class="btn ghost" id="editName">Edit name</button><button class="btn ghost" id="out">Sign out</button></div>
-  </div>
-  <form class="add hide" id="nameForm" style="margin:-8px 0 22px">
+  <header class="bar"><span class="logo">Tally</span>
+    <div class="tools"><button class="chip" id="theme" aria-label="Switch light or dark mode">Dark</button><button class="chip" id="editName">Edit name</button><button class="chip" id="out">Sign out</button></div>
+  </header>
+  <form class="card hide" id="nameForm" style="margin-bottom:16px;display:grid;gap:12px">
     <label>Your name<input type="text" id="newName" maxlength="30" required></label>
-    <div class="row"><button class="btn">Save name</button><button type="button" class="btn ghost" id="cancelName">Cancel</button><span class="msg" id="nameMsg" role="status"></span></div>
+    <div class="row"><button class="btn">Save name</button><button type="button" class="chip" id="cancelName">Cancel</button><span class="msg" id="nameMsg" role="status"></span></div>
   </form>
-  <div class="today"><b id="todayText"></b><div class="seg" id="seg" aria-hidden="true"></div></div>
-  <div class="weeknav">
-    <button class="sq" id="prev" aria-label="Previous week">‹</button>
-    <strong id="weekLabel"></strong>
-    <button class="sq" id="next" aria-label="Next week">›</button>
-    <button class="btn ghost" id="thisWeek">This week</button>
+  <section class="hero">
+    <div><h1 id="hello">Hi</h1><p id="dateLine"></p><p class="tip" id="tip"></p></div>
+    <div class="ring" role="img" aria-label="Habits done today"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="arc" cx="50" cy="50" r="44"/></svg><span id="ringText">0</span></div>
+  </section>
+
+  <div id="viewToday">
+    <div class="weeknav"><button class="sq" id="prev" aria-label="Previous week">‹</button><strong id="weekLabel"></strong><button class="sq" id="next" aria-label="Next week">›</button><button class="chip" id="thisWeek">This week</button></div>
+    <div class="card"><div class="grid" id="grid"></div></div>
+    <form class="card add" id="addForm">
+      <h2>Add a habit</h2>
+      <div class="row"><input type="text" id="hname" placeholder="e.g. Drink water, read 10 pages" maxlength="40" required aria-label="Habit name"><button class="btn">Add habit</button></div>
+      <div class="sw" id="sw" role="group" aria-label="Habit color"></div>
+    </form>
   </div>
-  <div class="grid" id="grid"></div>
-  <form class="add" id="addForm">
-    <h2>Add a habit</h2>
-    <div class="row"><input type="text" id="hname" placeholder="e.g. Drink water, read 10 pages" maxlength="40" required aria-label="Habit name"><button class="btn">Add habit</button></div>
-    <div class="sw" id="sw" role="group" aria-label="Habit color"></div>
-  </form>
+
+  <div id="viewMem" class="hide">
+    <form class="card mem-new" id="memForm">
+      <h2>Save a memory</h2>
+      <div class="moods" id="moods" role="group" aria-label="How did it feel?"></div>
+      <textarea id="note" maxlength="600" placeholder="What happened today? How are you feeling?" aria-label="Note"></textarea>
+      <img class="prev hide" id="prev2" alt="Photo preview">
+      <div class="row"><label class="photo-btn">📷 Add photo<input type="file" id="photo" accept="image/*"></label><button class="btn" style="margin-left:auto">Save memory</button></div>
+      <div class="msg" id="memMsg" role="status"></div>
+    </form>
+    <div id="feed"></div>
+  </div>
+
+  <nav class="tabs" aria-label="Sections"><button id="tabToday" aria-current="page">Today</button><button id="tabMem">Memories</button></nav>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-// 1) Paste your own values from Supabase: Project Settings > API
+// Your Supabase values (if login says "Invalid API key", paste your own two lines from your old index.html)
 const SUPABASE_URL = 'https://deffpcpzeddcinybsyzn.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_mhq81BsYSHDsPdaZ85QDsQ_iZayP7Yx';
 
 const $ = s => document.querySelector(s);
-const COLORS = ['#2B4BFF','#F0533D','#F5B700','#1FA67A','#B452CD','#2BA3E0'];
+const COLORS = ['#E0486A','#8B7CF6','#F59E42','#1FA67A','#2BA3E0','#D454B8'];
+const MOODS = ['😄','🙂','😐','😔','😣'];
+const TIPS = ['Stack a new habit onto one you already do.','Two minutes counts. Just start.','Missed a day? Check in again tomorrow, no guilt.','Put your habit where you will see it.','Small and daily beats big and rare.','Celebrate the tiny wins out loud.','Pick one habit to protect this week.','Drink some water, then check in.','Rest is part of the routine too.','Be proud you showed up today.'];
 const pad = n => String(n).padStart(2,'0');
 const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return x; };
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const esc = s => (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let db, user, habits = [], checks = new Set(), week = monday(new Date()), color = COLORS[0], signup = false;
+let db, user, habits = [], checks = new Set(), week = monday(new Date()), color = COLORS[0], signup = false, mood = MOODS[1], photo = null;
 const todayStr = fmt(new Date());
 
-// decorative marks on login screen
-$('#marks').innerHTML = Array.from({length:21},(_,i)=>`<i class="${[0,1,2,4,7,8,9,10,11,14,15,16,18].includes(i)?'on':''}"></i>`).join('');
+// theme
+try { const t = localStorage.getItem('tally-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark';
+const syncTheme = () => $('#theme').textContent = isDark() ? 'Light' : 'Dark';
+$('#theme').onclick = () => { const n = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('tally-theme', n); } catch {} syncTheme(); };
+syncTheme();
 
-if (!SUPABASE_URL.startsWith('http')) { $('#setup').classList.remove('hide'); }
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 3200); }
+
+if (!SUPABASE_URL.startsWith('http')) $('#setup').classList.remove('hide');
 else { db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); boot(); }
 
 async function boot() {
   const { data } = await db.auth.getSession();
   setUser(data.session?.user);
-  db.auth.onAuthStateChange((_e, s) => { if ((s?.user?.id) !== user?.id) setUser(s?.user); });
+  db.auth.onAuthStateChange(async (ev, s) => {
+    if (ev === 'PASSWORD_RECOVERY') {
+      const p = prompt('Choose a new password (at least 6 characters)');
+      if (p) { const { error } = await db.auth.updateUser({ password: p }); toast(error ? error.message : 'Password updated'); }
+    }
+    if ((s?.user?.id) !== user?.id) setUser(s?.user);
+  });
 }
 function setUser(u) {
   user = u || null;
@@ -166,9 +208,7 @@ function setUser(u) {
   $('#app').classList.toggle('hide', !user);
   if (user) { showName(); load(); }
 }
-function showName() {
-  $('#hello').textContent = 'Hi, ' + (user.user_metadata?.name || user.email.split('@')[0]);
-}
+function showName() { $('#hello').textContent = 'Hi, ' + (user.user_metadata?.name || user.email.split('@')[0]); }
 
 // ---- auth ----
 $('#authSwap').onclick = () => {
@@ -178,6 +218,7 @@ $('#authSwap').onclick = () => {
   $('#authAsk').textContent = signup ? 'Already have one?' : 'New here?';
   $('#authSwap').textContent = signup ? 'Sign in' : 'Create an account';
   $('#nameField').classList.toggle('hide', !signup);
+  $('#forgot').classList.toggle('hide', signup);
   $('#signName').required = signup;
   $('#pass').autocomplete = signup ? 'new-password' : 'current-password';
   $('#authMsg').textContent = '';
@@ -192,21 +233,22 @@ $('#authForm').onsubmit = async e => {
   if (signup && !data.session) { msg.className = 'msg ok'; msg.textContent = 'Check your email to confirm your account, then sign in.'; }
   else msg.textContent = '';
 };
-$('#out').onclick = () => db.auth.signOut();
-$('#editName').onclick = () => {
-  $('#newName').value = user.user_metadata?.name || '';
-  $('#nameMsg').textContent = '';
-  $('#nameForm').classList.remove('hide');
-  $('#newName').focus();
+$('#forgot').onclick = async () => {
+  const msg = $('#authMsg'), email = $('#email').value.trim();
+  if (!email) { msg.className = 'msg'; msg.textContent = 'Type your email above first, then click Forgot password.'; return; }
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] });
+  msg.className = error ? 'msg' : 'msg ok';
+  msg.textContent = error ? error.message : 'If that email has an account, a reset link is on its way.';
 };
+$('#out').onclick = () => db.auth.signOut();
+$('#editName').onclick = () => { $('#newName').value = user.user_metadata?.name || ''; $('#nameMsg').textContent = ''; $('#nameForm').classList.remove('hide'); $('#newName').focus(); };
 $('#cancelName').onclick = () => $('#nameForm').classList.add('hide');
 $('#nameForm').onsubmit = async e => {
   e.preventDefault();
   const msg = $('#nameMsg'); msg.className = 'msg'; msg.textContent = 'Saving…';
   const { data, error } = await db.auth.updateUser({ data: { name: $('#newName').value.trim() } });
   if (error) { msg.textContent = error.message; return; }
-  user = data.user; showName();
-  $('#nameForm').classList.add('hide');
+  user = data.user; showName(); $('#nameForm').classList.add('hide');
 };
 
 // ---- data ----
@@ -218,7 +260,7 @@ async function load() {
   ]);
   habits = h.data || [];
   checks = new Set((c.data || []).map(r => r.habit_id + '|' + r.day));
-  render();
+  render(); loadMemories();
 }
 async function toggle(h, day) {
   const k = h.id + '|' + day, was = checks.has(k);
@@ -227,7 +269,12 @@ async function toggle(h, day) {
   const { error } = was
     ? await db.from('checkins').delete().eq('habit_id', h.id).eq('day', day)
     : await db.from('checkins').insert({ habit_id: h.id, day });
-  if (error) { was ? checks.add(k) : checks.delete(k); render(); alert('Could not save that. Check your connection and try again.'); }
+  if (error) { was ? checks.add(k) : checks.delete(k); render(); toast('Could not save. Check your connection.'); return; }
+  if (!was) {
+    const s = streak(h);
+    if ([3,7,14,30,60,100].includes(s)) toast(`🔥 ${s} days in a row: ${h.name}!`);
+    else if (habits.every(x => checks.has(x.id + '|' + todayStr)) && day === todayStr) toast('✨ All habits done today!');
+  }
 }
 function streak(h) {
   let d = new Date(), n = 0;
@@ -236,21 +283,18 @@ function streak(h) {
   return n;
 }
 
-// ---- view ----
+// ---- today view ----
 function render() {
   const days = Array.from({length:7}, (_,i) => addDays(week, i));
-  const end = days[6];
+  const doy = Math.floor((new Date() - new Date(new Date().getFullYear(),0,0)) / 864e5);
   $('#dateLine').textContent = new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
-  $('#weekLabel').textContent = `${days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})} – ${end.toLocaleDateString(undefined,{month:'short',day:'numeric'})}`;
-
+  $('#tip').textContent = TIPS[doy % TIPS.length];
+  $('#weekLabel').textContent = `${days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})} – ${days[6].toLocaleDateString(undefined,{month:'short',day:'numeric'})}`;
   const done = habits.filter(h => checks.has(h.id + '|' + todayStr)).length;
-  $('#todayText').textContent = habits.length ? (done === habits.length ? 'All done today. Nice work.' : `${done} of ${habits.length} done today`) : 'Nothing to track yet';
-  $('#seg').innerHTML = habits.map(h => `<span class="${checks.has(h.id+'|'+todayStr)?'on':''}"></span>`).join('');
+  $('#ringText').textContent = habits.length ? `${done}/${habits.length}` : '0';
+  $('#arc').style.strokeDashoffset = 276.5 * (1 - (habits.length ? done / habits.length : 0));
 
-  let html = '<div class="dh sp"></div>' + days.map(d => {
-    const now = fmt(d) === todayStr;
-    return `<div class="dh ${now?'now':''}">${d.toLocaleDateString(undefined,{weekday:'short'})}<b>${d.getDate()}</b></div>`;
-  }).join('');
+  let html = '<div class="dh sp"></div>' + days.map(d => `<div class="dh ${fmt(d)===todayStr?'now':''}">${d.toLocaleDateString(undefined,{weekday:'short'})}<b>${d.getDate()}</b></div>`).join('');
   if (!habits.length) html += '<div class="empty">No habits yet. Add one below, and start with something you can do in two minutes.</div>';
   habits.forEach(h => {
     const s = streak(h);
@@ -262,34 +306,78 @@ function render() {
   });
   $('#grid').innerHTML = html;
 }
-const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
 $('#grid').onclick = async e => {
   const dot = e.target.closest('.dot');
   if (dot) return toggle(habits.find(h => h.id === dot.dataset.h), dot.dataset.d);
   const del = e.target.closest('[data-del]');
   if (del && confirm('Delete this habit and all its history?')) {
-    const id = del.dataset.del;
-    await db.from('habits').delete().eq('id', id);
-    habits = habits.filter(h => h.id !== id); render();
+    await db.from('habits').delete().eq('id', del.dataset.del);
+    habits = habits.filter(h => h.id !== del.dataset.del); render();
   }
 };
 $('#prev').onclick = () => { week = addDays(week, -7); render(); };
 $('#next').onclick = () => { week = addDays(week, 7); render(); };
 $('#thisWeek').onclick = () => { week = monday(new Date()); render(); };
-
 $('#sw').innerHTML = COLORS.map((c,i) => `<button type="button" style="--c:${c}" aria-label="Color ${i+1}" aria-pressed="${i===0}" data-c="${c}"></button>`).join('');
-$('#sw').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return;
-  color = b.dataset.c;
-  document.querySelectorAll('#sw button').forEach(x => x.setAttribute('aria-pressed', x === b));
-};
+$('#sw').onclick = e => { const b = e.target.closest('button'); if (!b) return; color = b.dataset.c; document.querySelectorAll('#sw button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
 $('#addForm').onsubmit = async e => {
   e.preventDefault();
   const name = $('#hname').value.trim(); if (!name) return;
   const { data, error } = await db.from('habits').insert({ name, color }).select().single();
-  if (error) return alert('Could not add the habit: ' + error.message);
+  if (error) return toast('Could not add the habit: ' + error.message);
   habits.push(data); $('#hname').value = ''; render();
+};
+
+// ---- tabs ----
+function show(v) {
+  $('#viewToday').classList.toggle('hide', v !== 'today'); $('#viewMem').classList.toggle('hide', v !== 'mem');
+  $('#tabToday').setAttribute('aria-current', v === 'today' ? 'page' : 'false'); $('#tabMem').setAttribute('aria-current', v === 'mem' ? 'page' : 'false');
+  scrollTo({ top: 0 });
+}
+$('#tabToday').onclick = () => show('today'); $('#tabMem').onclick = () => show('mem');
+
+// ---- memories ----
+$('#moods').innerHTML = MOODS.map(m => `<button type="button" aria-pressed="${m===mood}" aria-label="Mood ${m}">${m}</button>`).join('');
+$('#moods').onclick = e => { const b = e.target.closest('button'); if (!b) return; mood = b.textContent; document.querySelectorAll('#moods button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+$('#photo').onchange = e => {
+  photo = e.target.files[0] || null;
+  $('#prev2').classList.toggle('hide', !photo);
+  if (photo) $('#prev2').src = URL.createObjectURL(photo);
+};
+const shrink = file => new Promise(res => {
+  const img = new Image();
+  img.onload = () => { const r = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * r; c.height = img.height * r; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(res, 'image/jpeg', .82); };
+  img.src = URL.createObjectURL(file);
+});
+$('#memForm').onsubmit = async e => {
+  e.preventDefault();
+  const note = $('#note').value.trim(), msg = $('#memMsg'); msg.className = 'msg';
+  if (!note && !photo) { msg.textContent = 'Write a note or add a photo first.'; return; }
+  msg.textContent = 'Saving…';
+  let path = null;
+  if (photo) {
+    path = `${user.id}/${crypto.randomUUID()}.jpg`;
+    const { error } = await db.storage.from('memories').upload(path, await shrink(photo), { contentType: 'image/jpeg' });
+    if (error) { msg.textContent = 'Photo could not upload: ' + error.message; return; }
+  }
+  const { error } = await db.from('memories').insert({ mood, note, photo_path: path });
+  if (error) { msg.textContent = error.message; return; }
+  $('#note').value = ''; photo = null; $('#photo').value = ''; $('#prev2').classList.add('hide'); msg.textContent = '';
+  toast('Memory saved 💜'); loadMemories();
+};
+async function loadMemories() {
+  const { data, error } = await db.from('memories').select('*').order('created_at', { ascending: false }).limit(50);
+  if (error) { $('#feed').innerHTML = '<p class="msg">Memories are not set up yet. Run setup-memories.sql in Supabase.</p>'; return; }
+  const paths = data.filter(m => m.photo_path).map(m => m.photo_path), urls = {};
+  if (paths.length) { const r = await db.storage.from('memories').createSignedUrls(paths, 3600); (r.data || []).forEach(x => urls[x.path] = x.signedUrl); }
+  $('#feed').innerHTML = data.length ? data.map(m => `<article class="card mem">${m.photo_path && urls[m.photo_path] ? `<img src="${urls[m.photo_path]}" alt="Memory photo">` : ''}<div class="body"><div class="meta"><span>${m.mood || ''}</span><span>${new Date(m.created_at).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} <button class="link" data-m="${m.id}" data-p="${m.photo_path || ''}" style="font-size:.8rem;margin-left:8px">Delete</button></span></div>${m.note ? `<p>${esc(m.note)}</p>` : ''}</div></article>`).join('')
+    : '<div class="card" style="color:var(--mute)">No memories yet. Save your first one above: a photo, a feeling, a few words.</div>';
+}
+$('#feed').onclick = async e => {
+  const b = e.target.closest('[data-m]');
+  if (!b || !confirm('Delete this memory?')) return;
+  if (b.dataset.p) await db.storage.from('memories').remove([b.dataset.p]);
+  await db.from('memories').delete().eq('id', b.dataset.m); loadMemories();
 };
 </script>
 </body>
