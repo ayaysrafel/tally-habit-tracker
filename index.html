@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally – habit tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EFF3;--card:#fff;--ink:#16232B;--mute:#5E7280;--line:#D3DEE5;--blue:#2B4BFF;--gold:#F5B700;--danger:#C8321F}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;line-height:1.05}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hide{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+.btn{border:0;border-radius:999px;padding:11px 20px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:#25394a}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+/* login */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.auth-art{background:var(--blue);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.auth-art h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:800}
+.auth-art p{max-width:30ch;opacity:.9;font-size:1.1rem}
+.marks{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;max-width:340px}
+.marks i{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.45)}
+.marks i.on{background:var(--gold);border-color:var(--gold)}
+.auth-form{display:flex;align-items:center;justify-content:center;padding:32px}
+.auth-form form{width:100%;max-width:340px;display:grid;gap:14px}
+.auth-form h2{font-size:2rem;font-weight:800}
+label{display:grid;gap:5px;font-size:.9rem;font-weight:600}
+input[type=email],input[type=password],input[type=text]{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;width:100%}
+input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #2b4bff33}
+.msg{font-size:.92rem;min-height:1.3em;color:var(--danger)}
+.msg.ok{color:#14795a}
+.link{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+/* app */
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:26px}
+.top h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
+.top small{color:var(--mute);display:block;margin-top:6px}
+.today{background:var(--ink);color:#fff;border-radius:22px;padding:20px 22px;margin-bottom:22px}
+.today b{font-family:'Bricolage Grotesque';font-size:1.5rem;font-weight:800}
+.seg{display:flex;gap:6px;margin-top:12px}
+.seg span{flex:1;height:10px;border-radius:6px;background:#ffffff26;transition:background .3s}
+.seg span.on{background:var(--gold)}
+.weeknav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.weeknav strong{flex:1;font-family:'Bricolage Grotesque';font-size:1.1rem}
+.sq{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
+.sq:hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(120px,1.3fr) repeat(7,minmax(34px,1fr));gap:6px 8px;align-items:center}
+.dh{text-align:center;font-size:.8rem;color:var(--mute);line-height:1.2;padding:6px 0;border-radius:12px}
+.dh b{display:block;font-size:1rem;color:var(--ink)}
+.dh.now{background:#fff}
+.hname{padding:14px 0;border-top:1px solid var(--line)}
+.hname strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.hname span{font-size:.85rem;color:var(--mute)}
+.hname .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:.8rem;padding:0;margin-left:8px;text-decoration:underline}
+.hname .x:hover{color:var(--danger)}
+.cell{border-top:1px solid var(--line);padding:9px 0;display:flex;justify-content:center}
+.dot{width:100%;max-width:44px;aspect-ratio:1;border-radius:50%;border:2px solid var(--c);background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s}
+.dot:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.dot.on{background:var(--c);transform:scale(1.04)}
+.dot.on::after{content:"";width:34%;height:18%;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:translateY(-12%) rotate(-45deg)}
+.dot.future{opacity:.35;cursor:not-allowed}
+.add{margin-top:28px;background:#fff;border-radius:22px;padding:20px;display:grid;gap:14px}
+.add h2{font-size:1.3rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row input{flex:1;min-width:180px}
+.sw{display:flex;gap:8px}
+.sw button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px transparent;background:var(--c);cursor:pointer}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.empty{grid-column:1/-1;padding:36px 0;color:var(--mute);border-top:1px solid var(--line)}
+.setup{background:#FFF4D1;border-radius:16px;padding:18px;margin:20px}
+@media(max-width:760px){.auth{grid-template-columns:1fr}.auth-art{padding:28px;gap:28px}.auth-art p{display:none}.marks{display:none}.auth-art{min-height:0}}
+@media(max-width:560px){
+ .grid{grid-template-columns:repeat(7,1fr)}
+ .hname{grid-column:1/-1;padding-bottom:4px}
+ .dh.sp{display:none}
+ .cell{border-top:0;padding:2px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="setup" class="setup hide"><b>Almost there.</b> Open <code>index.html</code> and paste your Supabase URL and anon key at the top of the script.</div>
+
+<section id="auth" class="auth hide">
+  <div class="auth-art">
+    <div class="marks" aria-hidden="true" id="marks"></div>
+    <div>
+      <h1>Tally</h1>
+      <p>Mark the days you showed up. Watch the streak grow.</p>
+    </div>
+  </div>
+  <div class="auth-form">
+    <form id="authForm">
+      <h2 id="authTitle">Welcome back</h2>
+      <label id="nameField" class="hide">Your name<input type="text" id="signName" maxlength="30" autocomplete="name"></label>
+      <label>Email<input type="email" id="email" required autocomplete="email"></label>
+      <label>Password<input type="password" id="pass" required minlength="6" autocomplete="current-password"></label>
+      <div class="msg" id="authMsg" role="status"></div>
+      <button class="btn" id="authBtn">Sign in</button>
+      <div><span id="authAsk">New here?</span> <button type="button" class="link" id="authSwap">Create an account</button></div>
+    </form>
+  </div>
+</section>
+
+<main id="app" class="wrap hide">
+  <div class="top">
+    <div><h1 id="hello">Today</h1><small id="dateLine"></small></div>
+    <div class="row" style="flex:none"><button class="btn ghost" id="editName">Edit name</button><button class="btn ghost" id="out">Sign out</button></div>
+  </div>
+  <form class="add hide" id="nameForm" style="margin:-8px 0 22px">
+    <label>Your name<input type="text" id="newName" maxlength="30" required></label>
+    <div class="row"><button class="btn">Save name</button><button type="button" class="btn ghost" id="cancelName">Cancel</button><span class="msg" id="nameMsg" role="status"></span></div>
+  </form>
+  <div class="today"><b id="todayText"></b><div class="seg" id="seg" aria-hidden="true"></div></div>
+  <div class="weeknav">
+    <button class="sq" id="prev" aria-label="Previous week">‹</button>
+    <strong id="weekLabel"></strong>
+    <button class="sq" id="next" aria-label="Next week">›</button>
+    <button class="btn ghost" id="thisWeek">This week</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <form class="add" id="addForm">
+    <h2>Add a habit</h2>
+    <div class="row"><input type="text" id="hname" placeholder="e.g. Drink water, read 10 pages" maxlength="40" required aria-label="Habit name"><button class="btn">Add habit</button></div>
+    <div class="sw" id="sw" role="group" aria-label="Habit color"></div>
+  </form>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// 1) Paste your own values from Supabase: Project Settings > API
+const SUPABASE_URL = 'https://deffpcpzeddcinybsyzn.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_mhq81BsYSHDsPdaZ85QDsQ_iZayP7Yx';
+
+const $ = s => document.querySelector(s);
+const COLORS = ['#2B4BFF','#F0533D','#F5B700','#1FA67A','#B452CD','#2BA3E0'];
+const pad = n => String(n).padStart(2,'0');
+const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return x; };
+const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+
+let db, user, habits = [], checks = new Set(), week = monday(new Date()), color = COLORS[0], signup = false;
+const todayStr = fmt(new Date());
+
+// decorative marks on login screen
+$('#marks').innerHTML = Array.from({length:21},(_,i)=>`<i class="${[0,1,2,4,7,8,9,10,11,14,15,16,18].includes(i)?'on':''}"></i>`).join('');
+
+if (!SUPABASE_URL.startsWith('http')) { $('#setup').classList.remove('hide'); }
+else { db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); boot(); }
+
+async function boot() {
+  const { data } = await db.auth.getSession();
+  setUser(data.session?.user);
+  db.auth.onAuthStateChange((_e, s) => { if ((s?.user?.id) !== user?.id) setUser(s?.user); });
+}
+function setUser(u) {
+  user = u || null;
+  $('#auth').classList.toggle('hide', !!user);
+  $('#app').classList.toggle('hide', !user);
+  if (user) { showName(); load(); }
+}
+function showName() {
+  $('#hello').textContent = 'Hi, ' + (user.user_metadata?.name || user.email.split('@')[0]);
+}
+
+// ---- auth ----
+$('#authSwap').onclick = () => {
+  signup = !signup;
+  $('#authTitle').textContent = signup ? 'Create your account' : 'Welcome back';
+  $('#authBtn').textContent = signup ? 'Sign up' : 'Sign in';
+  $('#authAsk').textContent = signup ? 'Already have one?' : 'New here?';
+  $('#authSwap').textContent = signup ? 'Sign in' : 'Create an account';
+  $('#nameField').classList.toggle('hide', !signup);
+  $('#signName').required = signup;
+  $('#pass').autocomplete = signup ? 'new-password' : 'current-password';
+  $('#authMsg').textContent = '';
+};
+$('#authForm').onsubmit = async e => {
+  e.preventDefault();
+  const msg = $('#authMsg'); msg.className = 'msg'; msg.textContent = 'One moment…';
+  const creds = { email: $('#email').value.trim(), password: $('#pass').value };
+  if (signup) creds.options = { data: { name: $('#signName').value.trim() } };
+  const { data, error } = signup ? await db.auth.signUp(creds) : await db.auth.signInWithPassword(creds);
+  if (error) { msg.textContent = error.message; return; }
+  if (signup && !data.session) { msg.className = 'msg ok'; msg.textContent = 'Check your email to confirm your account, then sign in.'; }
+  else msg.textContent = '';
+};
+$('#out').onclick = () => db.auth.signOut();
+$('#editName').onclick = () => {
+  $('#newName').value = user.user_metadata?.name || '';
+  $('#nameMsg').textContent = '';
+  $('#nameForm').classList.remove('hide');
+  $('#newName').focus();
+};
+$('#cancelName').onclick = () => $('#nameForm').classList.add('hide');
+$('#nameForm').onsubmit = async e => {
+  e.preventDefault();
+  const msg = $('#nameMsg'); msg.className = 'msg'; msg.textContent = 'Saving…';
+  const { data, error } = await db.auth.updateUser({ data: { name: $('#newName').value.trim() } });
+  if (error) { msg.textContent = error.message; return; }
+  user = data.user; showName();
+  $('#nameForm').classList.add('hide');
+};
+
+// ---- data ----
+async function load() {
+  const since = fmt(addDays(new Date(), -400));
+  const [h, c] = await Promise.all([
+    db.from('habits').select('*').order('created_at'),
+    db.from('checkins').select('habit_id,day').gte('day', since)
+  ]);
+  habits = h.data || [];
+  checks = new Set((c.data || []).map(r => r.habit_id + '|' + r.day));
+  render();
+}
+async function toggle(h, day) {
+  const k = h.id + '|' + day, was = checks.has(k);
+  was ? checks.delete(k) : checks.add(k);
+  render();
+  const { error } = was
+    ? await db.from('checkins').delete().eq('habit_id', h.id).eq('day', day)
+    : await db.from('checkins').insert({ habit_id: h.id, day });
+  if (error) { was ? checks.add(k) : checks.delete(k); render(); alert('Could not save that. Check your connection and try again.'); }
+}
+function streak(h) {
+  let d = new Date(), n = 0;
+  if (!checks.has(h.id + '|' + fmt(d))) d = addDays(d, -1);
+  while (checks.has(h.id + '|' + fmt(d))) { n++; d = addDays(d, -1); }
+  return n;
+}
+
+// ---- view ----
+function render() {
+  const days = Array.from({length:7}, (_,i) => addDays(week, i));
+  const end = days[6];
+  $('#dateLine').textContent = new Date().toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
+  $('#weekLabel').textContent = `${days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})} – ${end.toLocaleDateString(undefined,{month:'short',day:'numeric'})}`;
+
+  const done = habits.filter(h => checks.has(h.id + '|' + todayStr)).length;
+  $('#todayText').textContent = habits.length ? (done === habits.length ? 'All done today. Nice work.' : `${done} of ${habits.length} done today`) : 'Nothing to track yet';
+  $('#seg').innerHTML = habits.map(h => `<span class="${checks.has(h.id+'|'+todayStr)?'on':''}"></span>`).join('');
+
+  let html = '<div class="dh sp"></div>' + days.map(d => {
+    const now = fmt(d) === todayStr;
+    return `<div class="dh ${now?'now':''}">${d.toLocaleDateString(undefined,{weekday:'short'})}<b>${d.getDate()}</b></div>`;
+  }).join('');
+  if (!habits.length) html += '<div class="empty">No habits yet. Add one below, and start with something you can do in two minutes.</div>';
+  habits.forEach(h => {
+    const s = streak(h);
+    html += `<div class="hname"><strong>${esc(h.name)}</strong><span>${s ? s + (s===1?' day':' days') + ' in a row' : 'Start today'}</span><button class="x" data-del="${h.id}">Delete</button></div>`;
+    days.forEach(d => {
+      const ds = fmt(d), on = checks.has(h.id+'|'+ds), future = ds > todayStr;
+      html += `<div class="cell"><button class="dot ${on?'on':''} ${future?'future':''}" style="--c:${h.color}" ${future?'disabled':''} data-h="${h.id}" data-d="${ds}" aria-pressed="${on}" aria-label="${esc(h.name)}, ${d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}"></button></div>`;
+    });
+  });
+  $('#grid').innerHTML = html;
+}
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#grid').onclick = async e => {
+  const dot = e.target.closest('.dot');
+  if (dot) return toggle(habits.find(h => h.id === dot.dataset.h), dot.dataset.d);
+  const del = e.target.closest('[data-del]');
+  if (del && confirm('Delete this habit and all its history?')) {
+    const id = del.dataset.del;
+    await db.from('habits').delete().eq('id', id);
+    habits = habits.filter(h => h.id !== id); render();
+  }
+};
+$('#prev').onclick = () => { week = addDays(week, -7); render(); };
+$('#next').onclick = () => { week = addDays(week, 7); render(); };
+$('#thisWeek').onclick = () => { week = monday(new Date()); render(); };
+
+$('#sw').innerHTML = COLORS.map((c,i) => `<button type="button" style="--c:${c}" aria-label="Color ${i+1}" aria-pressed="${i===0}" data-c="${c}"></button>`).join('');
+$('#sw').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  color = b.dataset.c;
+  document.querySelectorAll('#sw button').forEach(x => x.setAttribute('aria-pressed', x === b));
+};
+$('#addForm').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('#hname').value.trim(); if (!name) return;
+  const { data, error } = await db.from('habits').insert({ name, color }).select().single();
+  if (error) return alert('Could not add the habit: ' + error.message);
+  habits.push(data); $('#hname').value = ''; render();
+};
+</script>
+</body>
+</html>
